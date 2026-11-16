@@ -1,0 +1,113 @@
+// Prisma Schema para ReUsa - Economia Compartilhada Vida Nova IV (Barretos/SP)
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Category {
+  FERRAMENTAS
+  ELETRO
+  LIVROS
+  OUTROS
+}
+
+enum ItemType {
+  EMPRESTIMO
+  DOACAO
+  TROCA
+}
+
+enum ItemStatus {
+  DISPONIVEL
+  EMPRESTADO
+  FINALIZADO
+}
+
+enum TransactionStatus {
+  PENDENTE
+  ACEITO
+  RECUSADO
+  CONCLUIDO
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  phone        String
+  neighborhood String   @default("Vida Nova IV")
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relações
+  items        Item[]
+  transactions Transaction[]
+  reviews      Review[]
+
+  @@map("users")
+}
+
+model Item {
+  id          String     @id @default(uuid())
+  title       String
+  description String
+  category    Category
+  type        ItemType
+  status      ItemStatus @default(DISPONIVEL)
+  ownerId     String
+  imageUrl    String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // Relações
+  owner        User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@map("items")
+}
+
+model Transaction {
+  id          String            @id @default(uuid())
+  itemId      String
+  requesterId String
+  status      TransactionStatus @default(PENDENTE)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  // Relações
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  requester User     @relation(fields: [requesterId], references: [id], onDelete: Cascade)
+  reviews   Review[]
+
+  @@map("transactions")
+}
+
+model Review {
+  id            String   @id @default(uuid())
+  transactionId String
+  rating        Int // 1 a 5
+  comment       String?
+  reviewerId    String
+  createdAt     DateTime @default(now())
+
+  // Relações
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  reviewer    User        @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+

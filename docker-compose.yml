@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: reusa_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: reusa_user
+      POSTGRES_PASSWORD: reusa_password
+      POSTGRES_DB: reusa_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - reusa_pgdata:/var/lib/postgresql/data
+
+volumes:
+  reusa_pgdata:
+

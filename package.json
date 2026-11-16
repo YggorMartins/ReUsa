@@ -1,0 +1,13 @@
+{
+  "name": "reusa-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo raiz da plataforma ReUsa - Vida Nova IV",
+  "scripts": {
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "backend:dev": "npm --prefix backend run dev",
+    "frontend:dev": "npm --prefix frontend run dev"
+  }
+}
+
