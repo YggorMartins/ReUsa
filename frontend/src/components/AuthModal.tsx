@@ -8,7 +8,11 @@ interface AuthModalProps {
   onSuccess?: () => void;
 }
 
-export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess }) => {
+export const AuthModal: React.FC<AuthModalProps> = ({
+  isOpen,
+  onClose,
+  onSuccess,
+}) => {
   const [isLoginMode, setIsLoginMode] = useState(true);
   const { login, register } = useAuth();
 
@@ -17,7 +21,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
-  const [neighborhood, setNeighborhood] = useState("Vida Nova IV");
+  const [neighborhood, setNeighborhood] = useState("Derby Clube");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,12 +51,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
     } catch (err: any) {
       if (!err.response) {
         setError(
-          "Não foi possível conectar com o servidor (http://localhost:3333). Verifique se o backend está iniciado com 'iniciar_backend.bat'."
+          "Não foi possível conectar com o servidor (http://localhost:3333). Verifique se o backend está iniciado com 'iniciar_backend.bat'.",
         );
       } else {
         setError(
           err.response?.data?.message ||
-            "Erro ao processar autenticação. Verifique os dados informados."
+            "Erro ao processar autenticação. Verifique os dados informados.",
         );
       }
     } finally {
@@ -63,7 +67,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
       <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 my-8">
-        
         {/* Fechar */}
         <button
           onClick={onClose}
@@ -81,7 +84,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             {isLoginMode ? "Entrar no ReUsa" : "Cadastro de Morador"}
           </h2>
           <p className="text-xs text-slate-500 font-medium mt-1">
-            Rede comunitária de empréstimos do <span className="font-bold text-slate-700">Vida Nova IV</span>
+            Rede comunitária de empréstimos do{" "}
+            <span className="font-bold text-slate-700">Derby Clube</span>
           </p>
         </div>
 
@@ -92,7 +96,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
         )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
-          
           {/* Se for Cadastro: Nome */}
           {!isLoginMode && (
             <div>
@@ -187,7 +190,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
               <div className="flex items-start gap-2 pt-1 text-[11px] text-slate-500">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 <span>
-                  Proteção LGPD: Seu número não ficará exposto publicamente no feed.
+                  Proteção LGPD: Seu número não ficará exposto publicamente no
+                  feed.
                 </span>
               </div>
             </>
@@ -201,10 +205,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             {loading
               ? "Processando..."
               : isLoginMode
-              ? "Entrar na Minha Conta"
-              : "Concluir Cadastro"}
+                ? "Entrar na Minha Conta"
+                : "Concluir Cadastro"}
           </button>
-
         </form>
 
         {/* Alternar entre login e cadastro */}
@@ -239,9 +242,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             </p>
           )}
         </div>
-
       </div>
     </div>
   );
 };
-

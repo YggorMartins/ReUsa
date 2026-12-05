@@ -1,7 +1,9 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3333",
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.DEV ? "/api" : "http://localhost:3333"),
 });
 
 // Injeta automaticamente o token JWT no cabeçalho de cada requisição
@@ -17,7 +19,10 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401 && localStorage.getItem("@ReUsa:token")) {
+    if (
+      error.response?.status === 401 &&
+      localStorage.getItem("@ReUsa:token")
+    ) {
       localStorage.removeItem("@ReUsa:token");
       localStorage.removeItem("@ReUsa:user");
       // Se não for na rota de login/auth
@@ -26,6 +31,5 @@ api.interceptors.response.use(
       }
     }
     return Promise.reject(error);
-  }
+  },
 );
-

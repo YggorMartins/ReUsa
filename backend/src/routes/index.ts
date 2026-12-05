@@ -9,7 +9,7 @@ router.get("/health", (_req, res) => {
   res.json({
     status: "ok",
     app: "ReUsa API",
-    neighborhood: "Vida Nova IV - Barretos/SP",
+    neighborhood: "Derby Clube - Barretos/SP",
     timestamp: new Date().toISOString(),
   });
 });
@@ -19,4 +19,3 @@ router.use("/items", itemRoutes);
 router.use("/transactions", transactionRoutes);
 
 export default router;
-

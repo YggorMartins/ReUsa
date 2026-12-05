@@ -1,7 +1,8 @@
 # ♻️ ReUsa - Plataforma Comunitária de Economia Compartilhada
-> **Bairro Vida Nova IV — Barretos / SP**
 
-O **ReUsa** é uma aplicação web/mobile desenvolvida para conectar vizinhos do bairro Vida Nova IV, viabilizando o empréstimo temporário de ferramentas, eletrodomésticos, doação de livros e troca de utilidades de uso ocasional. O projeto promove a sustentabilidade, o senso comunitário e a economia financeira para as famílias da comunidade.
+> **Bairro Derby Clube — Barretos / SP**
+
+O **ReUsa** é uma aplicação web/mobile desenvolvida para conectar vizinhos do bairro Derby Clube, viabilizando o empréstimo temporário de ferramentas, eletrodomésticos, doação de livros e troca de utilidades de uso ocasional. O projeto promove a sustentabilidade, o senso comunitário e a economia financeira para as famílias da comunidade.
 
 ---
 
@@ -24,7 +25,7 @@ ReUsa/
 ├── backend/
 │   ├── prisma/
 │   │   ├── schema.prisma       # Modelagem do banco (User, Item, Transaction, Review)
-│   │   ├── seed.ts             # Dados demonstrativos de teste para o Vida Nova IV
+│   │   ├── seed.ts             # Dados demonstrativos de teste para o Derby Clube
 │   │   └── create-admin.ts     # Script de criacao de administrador via variaveis de ambiente
 │   ├── src/
 │   │   ├── @types/             # Extensoes de tipagem do Express (Request.user)
@@ -68,6 +69,7 @@ ReUsa/
 ## 🚀 Como Executar o Projeto Passo a Passo
 
 ### Pré-requisitos
+
 - Node.js (versão 18 ou superior)
 - Docker e Docker Compose (para subir o banco PostgreSQL) ou um servidor PostgreSQL local
 
@@ -76,9 +78,11 @@ ReUsa/
 ### 1️⃣ Subir o Banco de Dados (PostgreSQL)
 
 Na raiz do projeto (`ReUsa/`):
+
 ```bash
 docker compose up -d
 ```
+
 > O container `reusa_postgres` será iniciado na porta padrão `5432` com as credenciais configuradas no seu arquivo `.env` privado.
 
 ---
@@ -86,39 +90,47 @@ docker compose up -d
 ### 2️⃣ Inicializar o Backend
 
 1. Entre na pasta do backend:
+
 ```bash
 cd backend
 ```
 
 2. Instale as dependências:
+
 ```bash
 npm install
 ```
 
 3. Crie o seu arquivo de variáveis de ambiente `.env` (a partir do `.env.example`) e configure suas chaves seguras:
+
 ```bash
 cp .env.example .env
 ```
 
 4. Crie e aplique as migrações do banco de dados:
+
 ```bash
 npx prisma migrate dev --name init
 ```
 
-5. *(Opcional)* Popule o banco com dados demonstrativos de exemplo:
+5. _(Opcional)_ Popule o banco com dados demonstrativos de exemplo:
+
 ```bash
 npm run prisma:seed
 ```
 
-6. *(Opcional)* Para criar um usuário Administrador personalizado, defina `ADMIN_EMAIL` e `ADMIN_PASSWORD` no `.env` e execute:
+6. _(Opcional)_ Para criar um usuário Administrador personalizado, defina `ADMIN_EMAIL` e `ADMIN_PASSWORD` no `.env` e execute:
+
 ```bash
 npm run create:admin
 ```
 
 7. Inicie a API em modo desenvolvimento:
+
 ```bash
 npm run dev
 ```
+
 > Servidor ativo em: `http://localhost:3333`
 
 ---
@@ -126,19 +138,23 @@ npm run dev
 ### 3️⃣ Inicializar o Frontend
 
 1. Abra um novo terminal e acesse a pasta do frontend:
+
 ```bash
 cd frontend
 ```
 
 2. Instale as dependências:
+
 ```bash
 npm install
 ```
 
 3. Inicie o servidor Vite:
+
 ```bash
 npm run dev
 ```
+
 > Aplicação disponível em: `http://localhost:5173`
 
 ---
@@ -146,24 +162,27 @@ npm run dev
 ## 📡 Endpoints da API REST
 
 ### Autenticação (`/auth`)
-| Método | Endpoint | Descrição | Autenticado? |
-|---|---|---|---|
-| `POST` | `/auth/register` | Cria novo usuário morador no bairro | Não |
-| `POST` | `/auth/login` | Realiza login e retorna JWT | Não |
-| `GET` | `/auth/me` | Retorna dados da sessão do usuário | Sim |
+
+| Método | Endpoint         | Descrição                           | Autenticado? |
+| ------ | ---------------- | ----------------------------------- | ------------ |
+| `POST` | `/auth/register` | Cria novo usuário morador no bairro | Não          |
+| `POST` | `/auth/login`    | Realiza login e retorna JWT         | Não          |
+| `GET`  | `/auth/me`       | Retorna dados da sessão do usuário  | Sim          |
 
 ### Itens & Anúncios (`/items`)
-| Método | Endpoint | Descrição | Autenticado? |
-|---|---|---|---|
-| `GET` | `/items` | Lista itens disponíveis (filtros: `category`, `type`, `search`) | Opcional |
-| `GET` | `/items/mine` | Lista itens cadastrados pelo usuário logado com seus pedidos | Sim |
-| `GET` | `/items/:id` | Detalhes de um item | Opcional |
-| `POST` | `/items` | Cadastra novo item para empréstimo/doação/troca | Sim |
-| `DELETE` | `/items/:id` | Remove anúncio (apenas dono ou ADMIN) | Sim |
+
+| Método   | Endpoint      | Descrição                                                       | Autenticado? |
+| -------- | ------------- | --------------------------------------------------------------- | ------------ |
+| `GET`    | `/items`      | Lista itens disponíveis (filtros: `category`, `type`, `search`) | Opcional     |
+| `GET`    | `/items/mine` | Lista itens cadastrados pelo usuário logado com seus pedidos    | Sim          |
+| `GET`    | `/items/:id`  | Detalhes de um item                                             | Opcional     |
+| `POST`   | `/items`      | Cadastra novo item para empréstimo/doação/troca                 | Sim          |
+| `DELETE` | `/items/:id`  | Remove anúncio (apenas dono ou ADMIN)                           | Sim          |
 
 ### Transações & Empréstimos (`/transactions`)
-| Método | Endpoint | Descrição | Autenticado? |
-|---|---|---|---|
-| `POST` | `/transactions` | Solicita item (empréstimo, doação ou troca) | Sim |
-| `GET` | `/transactions/me` | Lista solicitações feitas pelo usuário | Sim |
-| `PATCH` | `/transactions/:id/status` | Atualiza status: `ACEITO`, `RECUSADO`, `CONCLUIDO` | Sim |
+
+| Método  | Endpoint                   | Descrição                                          | Autenticado? |
+| ------- | -------------------------- | -------------------------------------------------- | ------------ |
+| `POST`  | `/transactions`            | Solicita item (empréstimo, doação ou troca)        | Sim          |
+| `GET`   | `/transactions/me`         | Lista solicitações feitas pelo usuário             | Sim          |
+| `PATCH` | `/transactions/:id/status` | Atualiza status: `ACEITO`, `RECUSADO`, `CONCLUIDO` | Sim          |

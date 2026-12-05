@@ -1,4 +1,4 @@
-// Prisma Schema para ReUsa - Economia Compartilhada Vida Nova IV (Barretos/SP)
+// Prisma Schema para ReUsa - Economia Compartilhada Derby Clube (Barretos/SP)
 
 datasource db {
   provider = "postgresql"
@@ -46,7 +46,7 @@ model User {
   email        String   @unique
   passwordHash String
   phone        String
-  neighborhood String   @default("Vida Nova IV")
+  neighborhood String   @default("Derby Clube")
   role         Role     @default(USER)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt

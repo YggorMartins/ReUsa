@@ -1,6 +1,15 @@
 import React from "react";
 import { Item } from "../types";
-import { Wrench, Tv, BookOpen, Package, UserCheck, ShieldCheck, PhoneCall, Lock } from "lucide-react";
+import {
+  Wrench,
+  Tv,
+  BookOpen,
+  Package,
+  UserCheck,
+  ShieldCheck,
+  PhoneCall,
+  Lock,
+} from "lucide-react";
 
 interface ItemCardProps {
   item: Item;
@@ -8,7 +17,11 @@ interface ItemCardProps {
   onRequest: (item: Item) => void;
 }
 
-export const ItemCard: React.FC<ItemCardProps> = ({ item, currentUserId, onRequest }) => {
+export const ItemCard: React.FC<ItemCardProps> = ({
+  item,
+  currentUserId,
+  onRequest,
+}) => {
   const isOwner = currentUserId === item.owner.id;
   const isAvailable = item.status === "DISPONIVEL";
 
@@ -91,14 +104,15 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, currentUserId, onReque
     }
   };
 
-  const cleanPhone = item.owner.phone ? item.owner.phone.replace(/\D/g, "") : "";
+  const cleanPhone = item.owner.phone
+    ? item.owner.phone.replace(/\D/g, "")
+    : "";
   const whatsappUrl = `https://wa.me/55${cleanPhone}?text=Olá,%20vi%20seu%20item%20"${encodeURIComponent(
-    item.title
-  )}"%20no%20ReUsa%20(Vida%20Nova%20IV)!`;
+    item.title,
+  )}"%20no%20ReUsa%20(Derby%20Clube)!`;
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group">
-      
       {/* Imagem do Item ou Placeholder Temático */}
       <div className="relative h-48 bg-slate-100 overflow-hidden">
         {item.imageUrl ? (
@@ -114,7 +128,9 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, currentUserId, onReque
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 bg-slate-100">
             <Package className="w-12 h-12 stroke-1 text-slate-300 mb-1" />
-            <span className="text-xs font-semibold text-slate-400">Sem foto cadastrada</span>
+            <span className="text-xs font-semibold text-slate-400">
+              Sem foto cadastrada
+            </span>
           </div>
         )}
 
@@ -149,22 +165,22 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, currentUserId, onReque
 
         {/* Informações do Proprietário & Proteção LGPD */}
         <div className="pt-4 border-t border-slate-100 space-y-3">
-          <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-1.5 text-slate-700 font-semibold">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
+            <div className="flex min-w-0 items-center gap-1.5 text-slate-700 font-semibold">
               <UserCheck className="w-4 h-4 text-emerald-600" />
-              <span>{item.owner.name}</span>
+              <span className="break-words">{item.owner.name}</span>
             </div>
-            <span className="text-slate-400 text-[11px] font-medium">
+            <span className="ml-auto text-right text-slate-400 text-[11px] font-medium">
               {item.owner.neighborhood}
             </span>
           </div>
 
           {/* LGPD: Exibição condicional de contato */}
           {item.owner.contactUnlocked && item.owner.phone ? (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs text-emerald-900 font-bold">
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-1.5 text-xs text-emerald-900 font-bold">
                 <PhoneCall className="w-4 h-4 text-emerald-600 animate-bounce" />
-                <span>{item.owner.phone}</span>
+                <span className="break-all">{item.owner.phone}</span>
               </div>
               <a
                 href={whatsappUrl}
@@ -178,7 +194,10 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, currentUserId, onReque
           ) : (
             <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2 flex items-center gap-2 text-slate-500 text-[11px]">
               <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span>Contato oculto por privacidade (LGPD). Liberado após aprovação mútua.</span>
+              <span>
+                Contato oculto por privacidade (LGPD). Liberado após aprovação
+                mútua.
+              </span>
             </div>
           )}
 
@@ -204,9 +223,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, currentUserId, onReque
             </button>
           )}
         </div>
-
       </div>
     </div>
   );
 };
-

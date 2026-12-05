@@ -5,15 +5,17 @@ import { z } from "zod";
 import { prisma } from "../config/prisma";
 import { AppError } from "../middlewares/errorHandler";
 
-const JWT_SECRET = process.env.JWT_SECRET || "reusa_super_secret_jwt_token_barretos_vidanova4";
-const JWT_EXPIRES_IN: jwt.SignOptions["expiresIn"] = (process.env.JWT_EXPIRES_IN as any) || "7d";
+const JWT_SECRET =
+  process.env.JWT_SECRET || "reusa_super_secret_jwt_token_barretos_vidanova4";
+const JWT_EXPIRES_IN: jwt.SignOptions["expiresIn"] =
+  (process.env.JWT_EXPIRES_IN as any) || "7d";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
   email: z.string().email("E-mail inválido"),
   password: z.string().min(6, "A senha deve ter pelo menos 6 caracteres"),
   phone: z.string().min(8, "Telefone de contato inválido"),
-  neighborhood: z.string().default("Vida Nova IV"),
+  neighborhood: z.string().default("Derby Clube"),
 });
 
 const loginSchema = z.object({
@@ -30,7 +32,10 @@ export class AuthController {
     });
 
     if (existingUser) {
-      throw new AppError("Já existe uma conta cadastrada com este e-mail.", 409);
+      throw new AppError(
+        "Já existe uma conta cadastrada com este e-mail.",
+        409,
+      );
     }
 
     const saltRounds = 10;
@@ -42,7 +47,7 @@ export class AuthController {
         email: validatedData.email.toLowerCase().trim(),
         passwordHash,
         phone: validatedData.phone.trim(),
-        neighborhood: validatedData.neighborhood || "Vida Nova IV",
+        neighborhood: validatedData.neighborhood || "Derby Clube",
       },
       select: {
         id: true,
@@ -58,7 +63,7 @@ export class AuthController {
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role },
       JWT_SECRET,
-      { expiresIn: JWT_EXPIRES_IN }
+      { expiresIn: JWT_EXPIRES_IN },
     );
 
     return res.status(201).json({
@@ -76,19 +81,28 @@ export class AuthController {
     });
 
     if (!user) {
-      throw new AppError("Credenciais inválidas. Verifique e-mail e senha.", 401);
+      throw new AppError(
+        "Credenciais inválidas. Verifique e-mail e senha.",
+        401,
+      );
     }
 
-    const passwordMatch = await bcrypt.compare(validatedData.password, user.passwordHash);
+    const passwordMatch = await bcrypt.compare(
+      validatedData.password,
+      user.passwordHash,
+    );
 
     if (!passwordMatch) {
-      throw new AppError("Credenciais inválidas. Verifique e-mail e senha.", 401);
+      throw new AppError(
+        "Credenciais inválidas. Verifique e-mail e senha.",
+        401,
+      );
     }
 
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role },
       JWT_SECRET,
-      { expiresIn: JWT_EXPIRES_IN }
+      { expiresIn: JWT_EXPIRES_IN },
     );
 
     return res.json({
@@ -131,4 +145,3 @@ export class AuthController {
     return res.json({ user });
   }
 }
-

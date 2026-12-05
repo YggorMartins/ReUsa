@@ -11,17 +11,23 @@ interface FeedPageProps {
   onOpenAuth: () => void;
 }
 
-export const FeedPage: React.FC<FeedPageProps> = ({ onOpenCreateItem, onOpenAuth }) => {
+export const FeedPage: React.FC<FeedPageProps> = ({
+  onOpenCreateItem,
+  onOpenAuth,
+}) => {
   const { user, isAuthenticated } = useAuth();
   const [items, setItems] = useState<Item[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<Category | "TODAS">("TODAS");
+  const [selectedCategory, setSelectedCategory] = useState<Category | "TODAS">(
+    "TODAS",
+  );
   const [selectedType, setSelectedType] = useState<ItemType | "TODOS">("TODOS");
   const [apiError, setApiError] = useState(false);
 
   // Modal de solicitação
-  const [selectedItemToRequest, setSelectedItemToRequest] = useState<Item | null>(null);
+  const [selectedItemToRequest, setSelectedItemToRequest] =
+    useState<Item | null>(null);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const fetchItems = async () => {
@@ -62,21 +68,22 @@ export const FeedPage: React.FC<FeedPageProps> = ({ onOpenCreateItem, onOpenAuth
 
   return (
     <div className="space-y-8">
-      
       {/* Banner Principal de Boas-Vindas Comunitário */}
       <section className="relative overflow-hidden bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl">
         <div className="relative z-10 max-w-2xl space-y-4">
           <div className="inline-flex items-center gap-2 bg-emerald-500/20 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-100">
             <Sparkles className="w-4 h-4 text-emerald-300" />
-            Economia Solidária no Vida Nova IV (Barretos)
+            Economia Solidária no Derby Clube (Barretos)
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Empreste, doe e compartilhe ferramentas e utilidades com seus vizinhos.
+            Empreste, doe e compartilhe ferramentas e utilidades com seus
+            vizinhos.
           </h1>
 
           <p className="text-sm sm:text-base text-emerald-100/90 font-medium leading-relaxed">
-            Por que comprar algo que você só vai usar uma vez no ano? No ReUsa, o bairro se ajuda com confiança, segurança e zero desperdício.
+            Por que comprar algo que você só vai usar uma vez no ano? No ReUsa,
+            o bairro se ajuda com confiança, segurança e zero desperdício.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -118,11 +125,12 @@ export const FeedPage: React.FC<FeedPageProps> = ({ onOpenCreateItem, onOpenAuth
 
       {/* Alerta caso a API backend ainda não esteja respondendo */}
       {apiError && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-4 flex items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2">
+        <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="flex min-w-0 items-center gap-2">
             <span className="text-base">⚠️</span>
             <span>
-              <strong>Aviso de Conexão:</strong> Não foi possível comunicar com o servidor em <code>http://localhost:3333</code>. Verifique se o backend foi iniciado com <code>npm run dev</code>.
+              <strong>Aviso de Conexão:</strong> Não foi possível comunicar com
+              o servidor da aplicação. Verifique se a API está em execução.
             </span>
           </div>
           <button
@@ -160,11 +168,11 @@ export const FeedPage: React.FC<FeedPageProps> = ({ onOpenCreateItem, onOpenAuth
         }}
         onSuccess={() => {
           fetchItems();
-          alert("Solicitação enviada com sucesso! Você pode acompanhar o status no 'Meu Painel'.");
+          alert(
+            "Solicitação enviada com sucesso! Você pode acompanhar o status no 'Meu Painel'.",
+          );
         }}
       />
-
     </div>
   );
 };
-

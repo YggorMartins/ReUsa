@@ -2,7 +2,7 @@
   "name": "reusa-root",
   "version": "1.0.0",
   "private": true,
-  "description": "Monorepo raiz da plataforma ReUsa - Vida Nova IV",
+  "description": "Monorepo raiz da plataforma ReUsa - Derby Clube",
   "scripts": {
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
@@ -10,4 +10,3 @@
     "frontend:dev": "npm --prefix frontend run dev"
   }
 }
-

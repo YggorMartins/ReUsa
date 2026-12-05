@@ -12,10 +12,14 @@ async function main() {
   const name = process.env.ADMIN_NAME || "Administrador";
 
   if (!email || !rawPassword) {
-    console.error("❌ ERRO DE SEGURANÇA: ADMIN_EMAIL e ADMIN_PASSWORD não foram configurados no arquivo .env");
-    console.log("👉 Adicione as seguintes variáveis no seu arquivo .env privado:");
-    console.log("   ADMIN_EMAIL=\"seu-email@dominio.com\"");
-    console.log("   ADMIN_PASSWORD=\"sua-senha-segura\"");
+    console.error(
+      "❌ ERRO DE SEGURANÇA: ADMIN_EMAIL e ADMIN_PASSWORD não foram configurados no arquivo .env",
+    );
+    console.log(
+      "👉 Adicione as seguintes variáveis no seu arquivo .env privado:",
+    );
+    console.log('   ADMIN_EMAIL="seu-email@dominio.com"');
+    console.log('   ADMIN_PASSWORD="sua-senha-segura"');
     process.exit(1);
   }
 
@@ -27,14 +31,14 @@ async function main() {
       name,
       passwordHash,
       role: Role.ADMIN,
-      neighborhood: "Vida Nova IV",
+      neighborhood: "Derby Clube",
     },
     create: {
       name,
       email: email.toLowerCase().trim(),
       passwordHash,
       phone: "(17) 99999-0000",
-      neighborhood: "Vida Nova IV",
+      neighborhood: "Derby Clube",
       role: Role.ADMIN,
     },
   });

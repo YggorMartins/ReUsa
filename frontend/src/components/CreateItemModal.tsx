@@ -46,7 +46,8 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
       onClose();
     } catch (err: any) {
       setError(
-        err.response?.data?.message || "Ocorreu um erro ao publicar o item. Tente novamente."
+        err.response?.data?.message ||
+          "Ocorreu um erro ao publicar o item. Tente novamente.",
       );
     } finally {
       setLoading(false);
@@ -56,7 +57,6 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto animate-fade-in">
       <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 my-8">
-        
         {/* Fechar */}
         <button
           onClick={onClose}
@@ -73,7 +73,7 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
             Anunciar Item no Bairro
           </h2>
           <p className="text-sm text-slate-500 font-medium">
-            Disponibilize para os seus vizinhos do Vida Nova IV.
+            Disponibilize para os seus vizinhos do Derby Clube.
           </p>
         </div>
 
@@ -84,7 +84,6 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          
           {/* Título */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
@@ -153,7 +152,9 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5 flex items-center justify-between">
               <span>Link de Imagem / Foto (Opcional)</span>
-              <span className="text-[10px] text-slate-400 font-normal">URL web</span>
+              <span className="text-[10px] text-slate-400 font-normal">
+                URL web
+              </span>
             </label>
             <div className="relative">
               <ImageIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -173,7 +174,9 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
             <div className="text-xs text-emerald-950">
               <p className="font-bold">Privacidade Garantida (LGPD)</p>
               <p className="text-[11px] text-emerald-800 leading-relaxed mt-0.5">
-                Seu número de telefone e endereço não são exibidos publicamente. Eles só serão liberados para o vizinho após você aprovar a solicitação no seu painel.
+                Seu número de telefone e endereço não são exibidos publicamente.
+                Eles só serão liberados para o vizinho após você aprovar a
+                solicitação no seu painel.
               </p>
             </div>
           </div>
@@ -195,10 +198,8 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
               {loading ? "Publicando..." : "Publicar Anúncio"}
             </button>
           </div>
-
         </form>
       </div>
     </div>
   );
 };
-

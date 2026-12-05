@@ -45,10 +45,8 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
 
   return (
     <div className="space-y-6">
-      
       {/* Barra de Filtros e Busca Rápida */}
       <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        
         {/* Campo de Busca */}
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
@@ -63,9 +61,8 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
 
         {/* Linha de Filtros por Categoria e Tipo */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2 border-t border-slate-100">
-          
           {/* Categorias (Pills com rolagem horizontal no mobile) */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
               Categoria:
             </span>
@@ -73,7 +70,7 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
               <button
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                className={`whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
                   selectedCategory === cat.id
                     ? "bg-emerald-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
@@ -85,8 +82,8 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
           </div>
 
           {/* Tipos de transação */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
+          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            <span className="shrink-0 text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Tipo:
             </span>
@@ -94,7 +91,7 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
               <button
                 key={t.id}
                 onClick={() => onSelectType(t.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                   selectedType === t.id
                     ? "bg-slate-900 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
@@ -104,7 +101,6 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
               </button>
             ))}
           </div>
-
         </div>
       </div>
 
@@ -130,7 +126,9 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
         <div>
           <div className="flex items-center justify-between mb-4 px-1">
             <p className="text-sm font-bold text-slate-700">
-              Exibindo <span className="text-emerald-700">{items.length}</span> {items.length === 1 ? "item disponível" : "itens disponíveis"} no bairro
+              Exibindo <span className="text-emerald-700">{items.length}</span>{" "}
+              {items.length === 1 ? "item disponível" : "itens disponíveis"} no
+              bairro
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -154,7 +152,8 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
               Nenhum item encontrado no momento
             </h4>
             <p className="text-sm text-slate-500 mt-1">
-              Tente buscar com outros termos ou altere os filtros de categoria acima.
+              Tente buscar com outros termos ou altere os filtros de categoria
+              acima.
             </p>
           </div>
           <button
@@ -169,8 +168,6 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
           </button>
         </div>
       )}
-
     </div>
   );
 };
-

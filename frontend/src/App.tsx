@@ -15,7 +15,6 @@ const MainLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
-      
       {/* Barra de Navegação Superior */}
       <Header
         currentTab={currentTab}
@@ -50,9 +49,7 @@ const MainLayout: React.FC = () => {
             onOpenAuth={() => setIsAuthModalOpen(true)}
           />
         ) : (
-          <DashboardPage
-            onOpenCreateItem={() => setIsCreateItemOpen(true)}
-          />
+          <DashboardPage onOpenCreateItem={() => setIsCreateItemOpen(true)} />
         )}
       </main>
 
@@ -62,7 +59,7 @@ const MainLayout: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-6 text-slate-600 font-semibold">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-emerald-600" />
-              Bairro Vida Nova IV, Barretos/SP
+              Bairro Derby Clube, Barretos/SP
             </span>
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -74,7 +71,8 @@ const MainLayout: React.FC = () => {
             </span>
           </div>
           <p className="text-slate-400">
-            ReUsa &copy; {new Date().getFullYear()} — Plataforma de Empréstimos e Doações entre Vizinhos.
+            ReUsa &copy; {new Date().getFullYear()} — Plataforma de Empréstimos
+            e Doações entre Vizinhos.
           </p>
         </div>
       </footer>
@@ -93,7 +91,6 @@ const MainLayout: React.FC = () => {
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
       />
-
     </div>
   );
 };
@@ -107,4 +104,3 @@ export function App() {
 }
 
 export default App;
-
