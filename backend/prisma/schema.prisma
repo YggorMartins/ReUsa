@@ -1,43 +1,13 @@
 // Prisma Schema para ReUsa - Economia Compartilhada Derby Clube (Barretos/SP)
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
 generator client {
-  provider = "prisma-client-js"
-}
-
-enum Role {
-  USER
-  ADMIN
-}
-
-enum Category {
-  FERRAMENTAS
-  ELETRO
-  LIVROS
-  OUTROS
-}
-
-enum ItemType {
-  EMPRESTIMO
-  DOACAO
-  TROCA
-}
-
-enum ItemStatus {
-  DISPONIVEL
-  EMPRESTADO
-  FINALIZADO
-}
-
-enum TransactionStatus {
-  PENDENTE
-  ACEITO
-  RECUSADO
-  CONCLUIDO
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows", "debian-openssl-3.0.x"]
 }
 
 model User {
@@ -47,7 +17,7 @@ model User {
   passwordHash String
   phone        String
   neighborhood String   @default("Derby Clube")
-  role         Role     @default(USER)
+  role         String   @default("USER")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -63,9 +33,9 @@ model Item {
   id          String     @id @default(uuid())
   title       String
   description String
-  category    Category
-  type        ItemType
-  status      ItemStatus @default(DISPONIVEL)
+  category    String     @default("OUTROS")
+  type        String     @default("EMPRESTIMO")
+  status      String     @default("DISPONIVEL")
   ownerId     String
   imageUrl    String?
   createdAt   DateTime   @default(now())
@@ -82,7 +52,7 @@ model Transaction {
   id          String            @id @default(uuid())
   itemId      String
   requesterId String
-  status      TransactionStatus @default(PENDENTE)
+  status      String            @default("PENDENTE")
   startDate   DateTime?
   endDate     DateTime?
   createdAt   DateTime          @default(now())

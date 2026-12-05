@@ -37,16 +37,11 @@ export function errorHandler(
     });
   }
 
-  // Tratamento seguro para erros de inicialização e conexão com o banco de dados (Prisma)
-  if (
-    (err as any)?.code === "P1001" ||
-    err.name === "PrismaClientInitializationError" ||
-    err.message?.includes("Can't reach database server")
-  ) {
-    console.error("[DatabaseError]: Servidor de banco de dados inacessível em localhost:5432.");
+  if (err.name === "PrismaClientInitializationError") {
+    console.error("[DatabaseError]: Falha ao inicializar o banco SQLite.", err);
     return res.status(503).json({
       status: "error",
-      message: "O banco de dados PostgreSQL está offline. Certifique-se de que o Docker Desktop ou o serviço do PostgreSQL está ativo.",
+      message: "Não foi possível inicializar o banco de dados local.",
     });
   }
 

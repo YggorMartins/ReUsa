@@ -1,5 +1,6 @@
 import { prisma } from "../config/prisma";
-import { User, TransactionStatus } from "@prisma/client";
+import { User } from "@prisma/client";
+import { TransactionStatus } from "../constants";
 
 /**
  * Função que verifica se o usuário autenticado tem permissão para visualizar o telefone

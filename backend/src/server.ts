@@ -1,31 +1,66 @@
 import dotenv from "dotenv";
 dotenv.config();
 
+import { execFile } from "child_process";
+import fs from "fs";
+import path from "path";
+import { promisify } from "util";
 import { app } from "./app";
 import { prisma } from "./config/prisma";
+import { seedIfEmpty } from "../prisma/seed";
 
-const PORT = process.env.PORT || 3333;
+const PORT = Number(process.env.PORT) || 3333;
+const execFileAsync = promisify(execFile);
 
-app.listen(PORT, async () => {
-  console.log(`\n======================================================`);
-  console.log(`🚀 Servidor ReUsa API rodando em http://localhost:${PORT}`);
-  console.log(`🌱 Foco comunitário: Bairro Derby Clube - Barretos/SP`);
-  console.log(`======================================================\n`);
+function findPrismaSchema() {
+  const candidates = [
+    process.env.PRISMA_SCHEMA,
+    path.resolve(__dirname, "../../prisma/schema.prisma"),
+    path.resolve(__dirname, "../prisma/schema.prisma"),
+    path.resolve(process.cwd(), "prisma/schema.prisma"),
+  ].filter((candidate): candidate is string => Boolean(candidate));
+  const schemaPath = candidates.find((candidate) => fs.existsSync(candidate));
 
-  try {
-    await prisma.$connect();
-    console.log(
-      `✅ [Banco de Dados]: Conexão com o PostgreSQL estabelecida com sucesso!\n`,
-    );
-  } catch (error) {
-    console.log(
-      `⚠️  [Banco de Dados]: Não foi possível conectar ao PostgreSQL na porta 5432.`,
-    );
-    console.log(`👉 Para ativar o banco de dados:`);
-    console.log(`   1. Abra o aplicativo Docker Desktop no Windows`);
-    console.log(`   2. Execute na raiz do projeto: docker compose up -d`);
-    console.log(
-      `   3. Execute as migrações: npx prisma migrate dev --name init\n`,
-    );
+  if (!schemaPath) {
+    throw new Error("Não foi possível localizar backend/prisma/schema.prisma.");
   }
-});
+
+  return schemaPath;
+}
+
+async function initializeDatabase() {
+  const schemaPath = findPrismaSchema();
+  const prismaCliPath = require.resolve("prisma/build/index.js");
+
+  await execFileAsync(
+    process.execPath,
+    [prismaCliPath, "db", "push", "--schema", schemaPath, "--skip-generate"],
+    {
+      env: {
+        ...process.env,
+        ...(process.versions.electron ? { ELECTRON_RUN_AS_NODE: "1" } : {}),
+      },
+    },
+  );
+  await seedIfEmpty(prisma);
+  await prisma.$connect();
+}
+
+export async function startServer() {
+  await initializeDatabase();
+
+  return new Promise<import("http").Server>((resolve, reject) => {
+    const server = app.listen(PORT, "127.0.0.1", () => {
+      console.log(`Servidor ReUsa rodando em http://localhost:${PORT}`);
+      resolve(server);
+    });
+    server.once("error", reject);
+  });
+}
+
+if (require.main === module) {
+  startServer().catch((error) => {
+    console.error("Falha ao iniciar o servidor ReUsa:", error);
+    process.exitCode = 1;
+  });
+}

@@ -1,10 +1,8 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-import { PrismaClient, Role } from "@prisma/client";
 import bcrypt from "bcryptjs";
-
-const prisma = new PrismaClient();
+import { prisma } from "../src/config/prisma";
 
 async function main() {
   const email = process.env.ADMIN_EMAIL;
@@ -30,7 +28,7 @@ async function main() {
     update: {
       name,
       passwordHash,
-      role: Role.ADMIN,
+      role: "ADMIN",
       neighborhood: "Derby Clube",
     },
     create: {
@@ -39,7 +37,7 @@ async function main() {
       passwordHash,
       phone: "(17) 99999-0000",
       neighborhood: "Derby Clube",
-      role: Role.ADMIN,
+      role: "ADMIN",
     },
   });
 

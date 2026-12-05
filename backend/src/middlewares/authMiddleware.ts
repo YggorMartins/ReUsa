@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { AppError } from "./errorHandler";
-import { Role } from "@prisma/client";
+import { Role } from "../constants";
 
 interface JwtPayload {
   id: string;

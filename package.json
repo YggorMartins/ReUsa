@@ -2,11 +2,60 @@
   "name": "reusa-root",
   "version": "1.0.0",
   "private": true,
-  "description": "Monorepo raiz da plataforma ReUsa - Derby Clube",
+  "description": "Aplicativo Desktop ReUsa - Derby Clube",
+  "main": "main.js",
   "scripts": {
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
     "backend:dev": "npm --prefix backend run dev",
-    "frontend:dev": "npm --prefix frontend run dev"
+    "frontend:dev": "npm --prefix frontend run dev",
+    "build:all": "npm --prefix backend run prisma:generate && npm --prefix frontend run build && npm --prefix backend run build",
+    "start:desktop": "electron .",
+    "dist:win": "npm run build:all && electron-builder --win nsis",
+    "dist:linux": "npm run build:all && electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "br.com.reusa.desktop",
+    "productName": "ReUsa",
+    "asar": true,
+    "files": [
+      "main.js",
+      "backend/dist/**/*",
+      "backend/prisma/**/*",
+      "backend/node_modules/**/*",
+      "frontend/dist/**/*"
+    ],
+    "includeSubNodeModules": true,
+    "asarUnpack": [
+      "backend/prisma/schema.prisma",
+      "backend/node_modules/.prisma/client/**/*",
+      "backend/node_modules/@prisma/engines/**/*",
+      "backend/node_modules/prisma/**/*"
+    ],
+    "directories": {
+      "output": "release/installers"
+    },
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
   }
 }

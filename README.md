@@ -10,7 +10,7 @@ O **ReUsa** é uma aplicação web/mobile desenvolvida para conectar vizinhos do
 
 - **Frontend:** React 18 + TypeScript + Vite + Tailwind CSS + Lucide Icons
 - **Backend:** Node.js + Express + TypeScript
-- **Banco de Dados & ORM:** PostgreSQL + Prisma ORM
+- **Banco de Dados & ORM:** SQLite local + Prisma ORM
 - **Autenticação:** JSON Web Token (JWT) com Hashing bcryptjs (Salt 10)
 - **Validação de Schemas:** Zod
 - **Privacidade & Compliance:** Arquitetura orientada à LGPD (Lei Geral de Proteção de Dados)
@@ -21,7 +21,8 @@ O **ReUsa** é uma aplicação web/mobile desenvolvida para conectar vizinhos do
 
 ```text
 ReUsa/
-├── docker-compose.yml          # Container PostgreSQL 16 pronto para uso
+├── main.js                     # Processo principal do Electron
+├── docker-compose.yml          # Configuracao legada de PostgreSQL, nao usada pelo desktop
 ├── backend/
 │   ├── prisma/
 │   │   ├── schema.prisma       # Modelagem do banco (User, Item, Transaction, Review)
@@ -66,28 +67,33 @@ ReUsa/
 
 ---
 
-## 🚀 Como Executar o Projeto Passo a Passo
+## 🖥️ Aplicativo Desktop
+
+Os instaladores Windows NSIS e Linux AppImage/`.deb` incluem frontend, backend e banco SQLite. No computador de destino não é necessário instalar Node.js, Docker ou PostgreSQL. O banco e a chave JWT são guardados no diretório de dados do usuário.
+
+Para gerar os instaladores, na raiz do repositório:
+
+```bash
+npm install
+npm --prefix backend install
+npm --prefix frontend install
+npm run dist:win
+npm run dist:linux
+```
+
+Os arquivos de distribuição ficam em `release/installers/`. Node.js é necessário apenas para desenvolvimento e geração dos instaladores.
+Gere o AppImage e o `.deb` em um host Linux; o NSIS deve ser gerado em Windows.
+
+## 🧑‍💻 Como Executar em Desenvolvimento
 
 ### Pré-requisitos
 
 - Node.js (versão 18 ou superior)
-- Docker e Docker Compose (para subir o banco PostgreSQL) ou um servidor PostgreSQL local
+- Nenhum servidor de banco de dados; o backend inicializa um arquivo SQLite local automaticamente
 
 ---
 
-### 1️⃣ Subir o Banco de Dados (PostgreSQL)
-
-Na raiz do projeto (`ReUsa/`):
-
-```bash
-docker compose up -d
-```
-
-> O container `reusa_postgres` será iniciado na porta padrão `5432` com as credenciais configuradas no seu arquivo `.env` privado.
-
----
-
-### 2️⃣ Inicializar o Backend
+### 1️⃣ Inicializar o Backend
 
 1. Entre na pasta do backend:
 
@@ -101,31 +107,13 @@ cd backend
 npm install
 ```
 
-3. Crie o seu arquivo de variáveis de ambiente `.env` (a partir do `.env.example`) e configure suas chaves seguras:
+3. Gere o cliente Prisma:
 
 ```bash
-cp .env.example .env
+npm run prisma:generate
 ```
 
-4. Crie e aplique as migrações do banco de dados:
-
-```bash
-npx prisma migrate dev --name init
-```
-
-5. _(Opcional)_ Popule o banco com dados demonstrativos de exemplo:
-
-```bash
-npm run prisma:seed
-```
-
-6. _(Opcional)_ Para criar um usuário Administrador personalizado, defina `ADMIN_EMAIL` e `ADMIN_PASSWORD` no `.env` e execute:
-
-```bash
-npm run create:admin
-```
-
-7. Inicie a API em modo desenvolvimento:
+4. Inicie a API em modo desenvolvimento. O banco SQLite é criado e populado automaticamente se estiver vazio:
 
 ```bash
 npm run dev
@@ -135,7 +123,7 @@ npm run dev
 
 ---
 
-### 3️⃣ Inicializar o Frontend
+### 2️⃣ Inicializar o Frontend
 
 1. Abra um novo terminal e acesse a pasta do frontend:
 

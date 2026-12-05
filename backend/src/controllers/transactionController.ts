@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { z } from "zod";
-import { TransactionStatus, ItemStatus, ItemType } from "@prisma/client";
+import { TransactionStatus, ItemStatus, ItemType } from "../constants";
 import { prisma } from "../config/prisma";
 import { AppError } from "../middlewares/errorHandler";
 

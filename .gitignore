@@ -20,6 +20,7 @@ pnpm-debug.log*
 dist/
 build/
 .cache/
+/release*/
 
 # Prisma
 /backend/prisma/*.db
